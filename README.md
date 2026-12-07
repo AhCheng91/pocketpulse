@@ -17,6 +17,20 @@ Built for the **Long Tail: Consumer Apps with Coingecko Data** track of the Coin
 
 ---
 
+## Demo video
+
+An 88-second walkthrough, screen-recorded from the live app against a real Solana wallet — no mockups:
+
+> [**pocketpulse-demo.mp4**](pocketpulse-demo.mp4) · 1280×720 · English voice-over and subtitles
+
+What it shows, in order: the one-paste start and the three example wallets · a real tokenized-stock
+portfolio read out in plain English (total, weekly story, holdings by name) · the hidden-costs check
+that prices every swap at the minute it settled · the same wallet in CNY · a memecoin trader where the
+8%-a-minute guard refuses to call market movement "slippage" · and the Solana Blink that stamps the
+check-up on-chain as a 0-value memo.
+
+---
+
 ## Why it exists
 
 DeFi dashboards are built for people who already speak DeFi. The hard question a normal person actually has is simpler:
