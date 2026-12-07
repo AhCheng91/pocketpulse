@@ -21,7 +21,9 @@ Built for the **Long Tail: Consumer Apps with Coingecko Data** track of the Coin
 
 An 88-second walkthrough, screen-recorded from the live app against a real Solana wallet — no mockups:
 
-> [**Watch the demo →**](https://github.com/AhCheng91/pocketpulse/raw/main/pocketpulse-demo.mp4)  7.4 MB · 1280×720 · English voice-over and subtitles
+> [**Watch on YouTube →**](https://youtu.be/cPRUPkbczeg) · [on X →](https://x.com/jaycee9178/status/2129978986365399472) · [download the MP4](https://github.com/AhCheng91/pocketpulse/raw/main/pocketpulse-demo.mp4)
+>
+> 88 seconds · 1280×720 · English voice-over and subtitles
 
 What it shows, in order: the one-paste start and the three example wallets · a real tokenized-stock
 portfolio read out in plain English (total, weekly story, holdings by name) · the hidden-costs check
