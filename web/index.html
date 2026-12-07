@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PocketPulse — your Solana wallet, in plain English</title>
+  <meta name="description" content="Paste any Solana wallet and get a plain-English weekly check-up: what you hold, what moved it, and how much hidden slippage your swaps really cost. Data by Coingecko API." />
+  <meta name="theme-color" content="#FBF9F4" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <meta property="og:title" content="PocketPulse — your Solana wallet, in plain English" />
+  <meta property="og:description" content="A weekly wallet check-up that shows what your coins are worth, what moved them, and the slippage hidden in your swaps." />
+  <meta property="og:type" content="website" />
+  <link rel="preload" href="/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PocketPulse home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 18.5h5.2l2.3-7.8 4.1 14.6 3.2-10.4 2.1 5.6H28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">PocketPulse</span>
+      </a>
+      <nav class="topnav">
+        <a href="#how">How it works</a>
+        <a href="/api/actions/digest" id="blink-doc-link">Blink API</a>
+        <span class="cg-badge" title="Market data provided by CoinGecko API">
+          <span class="cg-dot" aria-hidden="true"></span>
+          Data by Coingecko API
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ HERO / SEARCH ============ -->
+      <section class="hero" id="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span>Weekly wallet check-up</span>
+          <h1>Your crypto wallet,<br /><em>explained like a friend would.</em></h1>
+          <p class="lede">
+            Paste any Solana wallet. In a few seconds you'll see what it's worth, what moved this week,
+            and the hidden slippage in your swaps — in plain English, with no jargon.
+          </p>
+        </div>
+
+        <div class="search-card">
+          <form id="search-form" autocomplete="off">
+            <label class="field-label" for="address">Solana wallet address</label>
+            <div class="search-row">
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="address" name="address" type="text" inputmode="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="e.g. 2vc3…57a — any public Solana address" />
+                <button type="button" id="paste-btn" class="paste-btn">Paste</button>
+              </div>
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                Check my wallet
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </form>
+          <div class="search-meta">
+            <div class="currency-toggle" role="group" aria-label="Currency">
+              <button data-currency="usd" class="active">USD</button>
+              <button data-currency="cny">CNY</button>
+              <button data-currency="eur">EUR</button>
+              <button data-currency="gbp">GBP</button>
+            </div>
+            <p class="privacy-note">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 4 5v4.5c0 4 2.6 6.8 6 8 3.4-1.2 6-4 6-8V5l-6-2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m7.5 10 1.8 1.8 3.4-3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Read-only. No wallet connection, no keys, no sign-up.
+            </p>
+          </div>
+          <div class="examples">
+            <span class="examples-label">Try one:</span>
+            <button class="example-chip" data-address="CJLfxQxrbsExRwWKv7GPZ3g8h1wTDHDoY47xSt7NJzHY">
+              <span class="chip-avatar chip-a">S</span>
+              <span><b>Tokenized stocks</b><small>30 coins · 12 swaps</small></span>
+            </button>
+            <button class="example-chip" data-address="GJvewfRjqTUPtx6WsBSUnaFbdgXwgXnWfpDyLm65T4YA">
+              <span class="chip-avatar chip-b">B</span>
+              <span><b>A big portfolio</b><small>30 coins · 12 swaps</small></span>
+            </button>
+            <button class="example-chip" data-address="9bYsnCgaM7gC9y5hs8XYF8CTzWNpX2CAs9SLsBPaZhfz">
+              <span class="chip-avatar chip-c">H</span>
+              <span><b>A quiet holder</b><small>mostly SOL · no swaps</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="how" id="how">
+          <div class="how-step">
+            <span class="how-num">1</span>
+            <h3>Paste a wallet</h3>
+            <p>Any public Solana address. We read its balances straight from the chain — nothing to connect.</p>
+          </div>
+          <div class="how-step">
+            <span class="how-num">2</span>
+            <h3>We price every coin</h3>
+            <p>CoinGecko's onchain data prices the long tail of tokens, even the small ones, in your currency.</p>
+          </div>
+          <div class="how-step">
+            <span class="how-num">3</span>
+            <h3>We check every swap</h3>
+            <p>Each trade is compared with the market price in that exact minute, so you see real slippage — not a guess.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LOADING ============ -->
+      <section class="loading" id="loading" hidden aria-live="polite">
+        <div class="loading-head">
+          <span class="spinner" aria-hidden="true"></span>
+          <div>
+            <h2 id="loading-title">Reading your wallet…</h2>
+            <p id="loading-step">Reading balances from Solana</p>
+          </div>
+        </div>
+        <div class="skeleton-grid">
+          <div class="sk-card sk-tall"></div>
+          <div class="sk-card"></div>
+          <div class="sk-card sk-wide"></div>
+        </div>
+      </section>
+
+      <!-- ============ ERROR ============ -->
+      <section class="error-card" id="error" hidden>
+        <div class="error-icon" aria-hidden="true">!</div>
+        <h2>Hmm, that one didn't work.</h2>
+        <p id="error-message">Please check the address and try again.</p>
+        <div class="error-actions">
+          <button class="btn btn-primary" id="error-back">Try another wallet</button>
+        </div>
+      </section>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="results" id="results" hidden>
+        <div class="results-head">
+          <div class="wallet-id">
+            <span class="wallet-avatar" id="wallet-avatar">◎</span>
+            <div>
+              <div class="wallet-label">Wallet check-up</div>
+              <button class="wallet-address" id="wallet-address" title="Copy address">—</button>
+            </div>
+          </div>
+          <div class="results-actions">
+            <div class="currency-toggle small" role="group" aria-label="Currency">
+              <button data-currency="usd" class="active">USD</button>
+              <button data-currency="cny">CNY</button>
+              <button data-currency="eur">EUR</button>
+              <button data-currency="gbp">GBP</button>
+            </div>
+            <button class="btn btn-ghost" id="new-wallet">Change wallet</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <!-- Total -->
+          <article class="card total-card" id="total-card">
+            <div class="card-head">
+              <span class="card-kicker">Your wallet this week</span>
+              <span class="as-of" id="as-of"></span>
+            </div>
+            <div class="total-value" id="total-value">—</div>
+            <div class="total-change" id="total-change"></div>
+            <div class="spark" id="spark"></div>
+            <p class="total-note" id="total-note"></p>
+          </article>
+
+          <!-- Story -->
+          <article class="card story-card">
+            <span class="card-kicker">In plain English</span>
+            <h2 class="story-headline" id="story-headline"></h2>
+            <ul class="story-list" id="story-list"></ul>
+          </article>
+
+          <!-- Slippage -->
+          <article class="card slippage-card" id="slippage-card">
+            <div class="slip-head">
+              <div>
+                <span class="card-kicker">Hidden costs check</span>
+                <h2>The slippage in your swaps</h2>
+              </div>
+              <span class="pill pill-neutral" id="slip-count">—</span>
+            </div>
+            <div class="slip-summary">
+              <div class="slip-big">
+                <span class="slip-amount" id="slip-amount">—</span>
+                <span class="slip-caption" id="slip-caption"></span>
+              </div>
+              <div class="slip-meter">
+                <div class="meter-track"><span class="meter-fill" id="meter-fill"></span><span class="meter-marker" id="meter-marker"></span></div>
+                <div class="meter-labels"><span>at market</span><span>0.5%</span><span>1%</span><span>1.5%+</span></div>
+              </div>
+            </div>
+            <p class="slip-plain" id="slip-plain"></p>
+            <div class="swap-list" id="swap-list"></div>
+            <button class="link-btn" id="show-all-swaps" hidden>Show all swaps</button>
+            <p class="footnote" id="slip-footnote"></p>
+          </article>
+
+          <!-- Holdings -->
+          <article class="card holdings-card">
+            <div class="card-head">
+              <span class="card-kicker">Where your money sits</span>
+              <span class="as-of" id="holdings-count"></span>
+            </div>
+            <div class="alloc-bar" id="alloc-bar" aria-hidden="true"></div>
+            <div class="alloc-legend" id="alloc-legend"></div>
+            <ul class="holding-list" id="holding-list"></ul>
+            <button class="link-btn" id="show-all-holdings" hidden>Show all holdings</button>
+          </article>
+
+          <!-- Activity -->
+          <article class="card activity-card">
+            <div class="card-head">
+              <span class="card-kicker">This week's moves</span>
+              <span class="as-of" id="tx-count"></span>
+            </div>
+            <ul class="activity-list" id="activity-list"></ul>
+            <div class="dust-note" id="dust-note"></div>
+          </article>
+
+          <!-- Blink -->
+          <article class="card blink-card">
+            <div class="blink-copy">
+              <span class="card-kicker">Keep the receipt</span>
+              <h2>A check-up you can sign.</h2>
+              <p>PocketPulse is also a Solana Blink. Sign once to stamp your check-up on-chain as a 0-value memo — it moves no funds and costs only the network fee.</p>
+              <div class="blink-actions">
+                <button class="btn btn-dark" id="copy-blink">Copy Blink link</button>
+                <a class="btn btn-ghost" id="open-blink" href="#">Open in wallet</a>
+              </div>
+              <code class="endpoint" id="blink-endpoint">GET /api/actions/digest</code>
+            </div>
+            <div class="receipt" aria-hidden="true">
+              <div class="receipt-top">
+                <span class="receipt-brand"><span class="pulse-dot"></span> PocketPulse</span>
+                <span class="receipt-tag">CHECK-UP</span>
+              </div>
+              <div class="receipt-row"><span>Wallet</span><b id="receipt-wallet">—</b></div>
+              <div class="receipt-row"><span>Check-up ID</span><b id="receipt-id">—</b></div>
+              <div class="receipt-row"><span>Swaps reviewed</span><b id="receipt-swaps">—</b></div>
+              <div class="receipt-row"><span id="receipt-extra-label">Above market</span><b id="receipt-extra">—</b></div>
+              <div class="receipt-dash"></div>
+              <div class="receipt-foot">0-value memo · no funds move</div>
+              <div class="receipt-barcode" aria-hidden="true"></div>
+            </div>
+          </article>
+        </div>
+
+        <p class="data-note">
+          Balances from Solana mainnet. Prices, OHLCV and token data by CoinGecko API. Slippage is measured
+          against the closest CoinGecko OHLCV candle to each swap's timestamp and includes pool fees and price impact.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="brand small">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 18.5h5.2l2.3-7.8 4.1 14.6 3.2-10.4 2.1 5.6H28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-name">PocketPulse</span>
+        </span>
+        <p>A friendly check-up for your Solana wallet.</p>
+      </div>
+      <div class="footer-right">
+        <a class="cg-badge" id="cg-link" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">
+          <span class="cg-dot" aria-hidden="true"></span>
+          Data by Coingecko API
+        </a>
+        <p>Built for the Coingecko × Superteam <b>Long Tail</b> hackathon.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

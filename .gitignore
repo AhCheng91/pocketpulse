@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies & build output
+node_modules/
+dist/
+.cache/
+*.log
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# local test artefacts
+screenshots/wip-*.png
+playwright-report/
+test-results/
+
+# demo-video recording scratch (raw captures, frame dumps, audio takes)
+demo-video/
+*.webm
